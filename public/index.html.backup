@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MediaCenter · Stem Separation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      :root {
+        /* Main MediaCenter-style colors (you can tweak these) */
+        --mc-yellow: #ffb900;
+        --mc-black: #000000;
+        --mc-bg: #f4f4f4;
+        --mc-panel-bg: #ffffff;
+        --mc-border: #e0e0e0;
+        --mc-text-main: #111111;
+        --mc-text-muted: #6b6b6b;
+
+        --font-main: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui,
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-main);
+        background-color: var(--mc-bg);
+        color: var(--mc-text-main);
+      }
+
+      /* Top black navigation bar */
+      .top-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        height: 56px;
+        background-color: var(--mc-black);
+        color: #ffffff;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 4px;
+        background-color: var(--mc-yellow);
+        color: var(--mc-black);
+        font-weight: 900;
+        font-size: 18px;
+      }
+
+      .nav-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-left: 32px;
+        font-size: 13px;
+      }
+
+      .nav-link {
+        color: #ffffff;
+        text-decoration: none;
+        opacity: 0.9;
+      }
+
+      .nav-link--active {
+        font-weight: 600;
+        opacity: 1;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+
+      .nav-pill {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid #ffffff33;
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+
+      /* Main layout */
+      .page {
+        min-height: calc(100vh - 56px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 16px;
+      }
+
+      .panel {
+        width: 100%;
+        max-width: 900px;
+        background-color: var(--mc-panel-bg);
+        border-radius: 12px;
+        border: 1px solid var(--mc-border);
+        padding: 32px 40px;
+      }
+
+      @media (max-width: 768px) {
+        .panel {
+          padding: 24px 20px;
+        }
+      }
+
+      .headline-area {
+        margin-bottom: 24px;
+      }
+
+      .headline-kicker {
+        font-size: 13px;
+        color: var(--mc-text-muted);
+        margin-bottom: 4px;
+      }
+
+      .headline-main {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 4px;
+      }
+
+      .headline-sub {
+        font-size: 14px;
+        color: var(--mc-text-muted);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr);
+        gap: 24px;
+      }
+
+      @media (max-width: 768px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .upload-block {
+        border: 1px dashed var(--mc-border);
+        border-radius: 10px;
+        padding: 16px;
+        background-color: #fafafa;
+      }
+
+      .upload-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .upload-desc {
+        font-size: 12px;
+        color: var(--mc-text-muted);
+        margin-bottom: 8px;
+      }
+
+      .input-row {
+        margin-bottom: 14px;
+      }
+
+      input[type="file"] {
+        font-size: 12px;
+        max-width: 100%;
+      }
+
+      label {
+        display: inline-block;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      select {
+        border-radius: 4px;
+        border: 1px solid var(--mc-border);
+        padding: 6px 8px;
+        font-family: var(--font-main);
+        font-size: 13px;
+        background-color: #ffffff;
+      }
+
+      .button-row {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        border: none;
+        border-radius: 4px;
+        font-family: var(--font-main);
+        font-size: 13px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background-color: var(--mc-yellow);
+        color: var(--mc-black);
+        font-weight: 600;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(0.95);
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        border: 1px solid var(--mc-border);
+        color: var(--mc-text-main);
+      }
+
+      .status {
+        margin-top: 12px;
+        font-size: 12px;
+        min-height: 18px;
+        color: var(--mc-text-muted);
+      }
+
+      .status--error {
+        color: #a4262c;
+      }
+
+      .status--success {
+        color: #107c10;
+      }
+
+      .side-notes-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .side-notes-body {
+        font-size: 12px;
+        color: var(--mc-text-muted);
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+   
+
+    <div class="page">
+      <main class="main">
+        <section class="panel">
+          <!-- Headline area -->
+          <div class="headline-area">
+            <div class="headline-kicker">AI Tools · Audio</div>
+            <div class="headline-main">Stem separation for your mixes</div>
+            <div class="headline-sub">
+              Upload an audio file and we’ll separate it into stems using
+              ElevenLabs. You’ll receive a ZIP file when it’s ready.
+            </div>
+          </div>
+
+          <!-- Two-column layout: left controls, right help text -->
+          <div class="form-grid">
+            <div>
+              <div class="upload-block">
+                <div class="upload-title">1. Choose an audio file</div>
+                <div class="upload-desc">
+                  MP3 or WAV are recommended. Start with shorter clips while
+                  testing.
+                </div>
+
+                <div class="input-row">
+                  <input type="file" id="fileInput" accept="audio/*" />
+                </div>
+
+                <div class="input-row">
+                  <label for="stemVariant">2. How many stems?</label><br />
+                  <select id="stemVariant">
+                    <option value="two_stems_v1">
+                      2 stems — vocals + instrumental
+                    </option>
+                    <option value="six_stems_v1">
+                      6 stems — drums, bass, guitars, etc.
+                    </option>
+                  </select>
+                </div>
+
+                <div class="button-row">
+                  <button id="separateBtn" class="btn-primary">
+                    Separate Stems
+                  </button>
+                  <button id="resetBtn" class="btn-secondary">Clear</button>
+                </div>
+
+                <div id="status" class="status">
+                  Ready. Choose a file to begin.
+                </div>
+              </div>
+            </div>
+
+            <aside>
+              <div class="side-notes-title">What this tool does</div>
+              <div class="side-notes-body">
+                • Sends your file to ElevenLabs for stem separation.<br />
+                • Waits for the processed file.<br />
+                • Returns a ZIP download with your stems.
+              </div>
+
+              <div style="height: 16px"></div>
+
+              <div class="side-notes-title">Good to know</div>
+              <div class="side-notes-body">
+                • 6-stem mode takes longer than 2-stem.<br />
+                • Keep this tab open while processing.<br />
+                • For sensitive content, verify policies before upload.
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Frontend logic -->
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const stemVariant = document.getElementById("stemVariant");
+      const separateBtn = document.getElementById("separateBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const statusEl = document.getElementById("status");
+
+      function setStatus(message, kind) {
+        statusEl.textContent = message;
+        statusEl.className = "status" + (kind ? " status--" + kind : "");
+      }
+
+      resetBtn.addEventListener("click", () => {
+        fileInput.value = "";
+        setStatus("Ready. Choose a file to begin.", null);
+      });
+
+      separateBtn.addEventListener("click", async () => {
+        const file = fileInput.files[0];
+        if (!file) {
+          setStatus("Please choose an audio file first.", "error");
+          return;
+        }
+
+        setStatus("Uploading file and starting stem separation…", null);
+
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("stem_variation_id", stemVariant.value);
+
+          const response = await fetch("/separate", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) {
+            // Try to read any text from the server for more detail
+            const errorText = await response.text().catch(() => "");
+            const msg =
+              "Server error " +
+              response.status +
+              (errorText ? ": " + errorText : "");
+            console.error("Stem separation failed:", msg);
+            setStatus(msg, "error");
+            return;
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "stems.zip";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+
+          setStatus("Success! Your stems ZIP has been downloaded.", "success");
+        } catch (err) {
+          console.error("Network or JS error during stem separation:", err);
+          setStatus(
+            "Network error while separating stems. See console for details.",
+            "error"
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

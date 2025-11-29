@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Diagrams - Stem Separation</title>
+    <style>
+        :root {
+            --mc-yellow: #ffb900;
+            --mc-black: #000000;
+            --mc-bg: #f4f4f4;
+            --mc-panel-bg: #ffffff;
+            --mc-border: #e0e0e0;
+            --mc-text-main: #111111;
+            --mc-text-muted: #6b6b6b;
+            --font-main: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-main);
+            background-color: var(--mc-bg);
+            color: var(--mc-text-main);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+
+        .header p {
+            color: var(--mc-text-muted);
+            font-size: 16px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--mc-text-main);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--mc-yellow);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--mc-border);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--mc-text-muted);
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: var(--mc-text-main);
+        }
+
+        .tab.active {
+            color: var(--mc-black);
+            border-bottom-color: var(--mc-yellow);
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .diagram-container {
+            display: none;
+            background: var(--mc-panel-bg);
+            border-radius: 12px;
+            border: 1px solid var(--mc-border);
+            padding: 30px;
+            overflow: auto;
+        }
+
+        .diagram-container.active {
+            display: block;
+        }
+
+        .diagram-embed {
+            width: 100%;
+            min-height: 800px;
+            border: 1px solid var(--mc-border);
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <a href="/" class="back-link">← Back to Stem Separation</a>
+        
+        <div class="header">
+            <h1>System Documentation</h1>
+            <p>Technical diagrams for the stem separation application</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showDiagram('backend')">
+                Backend Process Flow
+            </button>
+            <button class="tab" onclick="showDiagram('architecture')">
+                System Architecture
+            </button>
+        </div>
+
+        <div class="content">
+            <div id="backend-diagram" class="diagram-container active">
+                <div class="diagram-embed">
+                    <h1 style="text-align: center; font-size: 24px; margin-bottom: 10px;">Backend Process Flowchart</h1>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">AWS EC2 + Express + ElevenLabs API</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 12px;">
+                        <div>
+                            <div style="border: 2px solid #2e7d32; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>START</strong><br>User visits website
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 1:</strong> Express serves index.html
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 2:</strong> User sees upload form
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 3:</strong> User selects file & clicks "Separate"
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 4:</strong> POST to /separate endpoint
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #1565c0; padding: 10px; border-radius: 6px; margin: 8px 0; background: #f9f9f9;">
+                                <strong>DECISION:</strong> ElevenLabs client initialized?
+                            </div>
+                            <div style="text-align: center; font-size: 16px;">← NO</div>
+                            <div style="border: 2px solid #c62828; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Error 503:</strong> Insufficient credits
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div style="height: 380px;"></div>
+                            <div style="text-align: center; font-size: 16px;">YES →</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 6:</strong> Multer saves file to /uploads
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #f57f17; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 8:</strong> Send to ElevenLabs API
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #f57f17; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 9:</strong> AI processes (30s-5min)
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #1565c0; padding: 10px; border-radius: 6px; margin: 8px 0; background: #f9f9f9;">
+                                <strong>DECISION:</strong> API response status?
+                            </div>
+                            <div style="text-align: center; font-size: 16px;">SUCCESS →</div>
+                            <div style="border: 2px solid #333; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>Step 10-14:</strong> Receive ZIP → Save → Send to browser → Download → Cleanup
+                            </div>
+                            <div style="text-align: center; font-size: 20px;">↓</div>
+                            <div style="border: 2px solid #2e7d32; padding: 10px; border-radius: 6px; margin: 8px 0;">
+                                <strong>END:</strong> User has stems!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 6px;">
+                        <strong>Legend:</strong>
+                        <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
+                            <span>🟢 Green = Start/End</span>
+                            <span>⚫ Black = Process</span>
+                            <span>🔵 Blue = Decision</span>
+                            <span>🟠 Orange = API Call</span>
+                            <span>🔴 Red = Error</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="architecture-diagram" class="diagram-container">
+                <div class="diagram-embed">
+                    <h1 style="text-align: center; font-size: 24px; margin-bottom: 10px;">System Architecture</h1>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">AWS EC2 + Node.js + Express + ElevenLabs API</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; font-size: 11px;">
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">👤 USER LAYER</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Web Browser</strong><br>Chrome, Firefox, Safari<br>JavaScript enabled
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Client Device</strong><br>Desktop/Laptop<br>Internet connection
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">🌐 NETWORK</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Access Point</strong><br>aihazbyn.dev<br>IP: 13.58.79.87
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Security Group</strong><br>Port 22, 80, 3000
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">☁️ AWS EC2</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Instance</strong><br>t2.micro<br>Amazon Linux 2023<br>us-east-2
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>File System</strong><br>/stem_frontend/<br>/public/, /uploads/
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">⚙️ RUNTIME</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Node.js</strong><br>v18.20.8<br>Port 3000
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Express Server</strong><br>CORS, Multer<br>Routes: /, /separate
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">🎵 LOGIC</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>ElevenLabs Client</strong><br>API Key auth<br>Credit-based<br>Try-catch handling
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>File Processing</strong><br>Read, Write, Delete
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px solid #333; padding: 12px; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #1565c0; border-bottom: 2px solid #1565c0; margin-bottom: 10px;">🔌 EXTERNAL API</div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>ElevenLabs API</strong><br>AI audio separation<br>Returns ZIP stream
+                            </div>
+                            <div style="border: 1px solid #666; padding: 8px; margin: 6px 0; border-radius: 4px; background: #fafafa;">
+                                <strong>Options</strong><br>2-stem or 6-stem
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; border: 2px solid #4caf50; border-radius: 8px; background: #f1f8e9;">
+                        <strong style="color: #2e7d32;">🛠️ TECHNOLOGY STACK</strong>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; font-size: 10px;">
+                            <div style="background: white; padding: 8px; border: 1px solid #4caf50; border-radius: 4px;">
+                                <strong>Cloud:</strong> AWS EC2, Amazon Linux 2023, Security Groups
+                            </div>
+                            <div style="background: white; padding: 8px; border: 1px solid #4caf50; border-radius: 4px;">
+                                <strong>Backend:</strong> Node.js v18, Express, Multer, CORS, dotenv
+                            </div>
+                            <div style="background: white; padding: 8px; border: 1px solid #4caf50; border-radius: 4px;">
+                                <strong>Frontend:</strong> HTML5, CSS3, JavaScript, Fetch API
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showDiagram(type) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            if (type === 'backend') {
+                document.querySelector('.tab:first-child').classList.add('active');
+                document.getElementById('backend-diagram').classList.add('active');
+            } else {
+                document.querySelector('.tab:last-child').classList.add('active');
+                document.getElementById('architecture-diagram').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

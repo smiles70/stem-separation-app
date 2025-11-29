@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stem Separation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      :root {
+        --mc-yellow: #ffb900;
+        --mc-black: #000000;
+        --mc-bg: #f4f4f4;
+        --mc-panel-bg: #ffffff;
+        --mc-border: #e0e0e0;
+        --mc-text-main: #111111;
+        --mc-text-muted: #6b6b6b;
+        --font-main: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-main);
+        background-color: var(--mc-bg);
+        color: var(--mc-text-main);
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 16px;
+      }
+
+      .panel {
+        width: 100%;
+        max-width: 900px;
+        background-color: var(--mc-panel-bg);
+        border-radius: 12px;
+        border: 1px solid var(--mc-border);
+        padding: 32px 40px;
+      }
+
+      @media (max-width: 768px) {
+        .panel {
+          padding: 24px 20px;
+        }
+      }
+
+      .headline-area {
+        margin-bottom: 24px;
+      }
+
+      .headline-kicker {
+        font-size: 13px;
+        color: var(--mc-text-muted);
+        margin-bottom: 4px;
+      }
+
+      .headline-main {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 4px;
+      }
+
+      .headline-sub {
+        font-size: 14px;
+        color: var(--mc-text-muted);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr);
+        gap: 24px;
+      }
+
+      @media (max-width: 768px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .upload-block {
+        border: 1px dashed var(--mc-border);
+        border-radius: 10px;
+        padding: 16px;
+        background-color: #fafafa;
+      }
+
+      .upload-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .upload-desc {
+        font-size: 12px;
+        color: var(--mc-text-muted);
+        margin-bottom: 8px;
+      }
+
+      .input-row {
+        margin-bottom: 14px;
+      }
+
+      input[type="file"] {
+        font-size: 12px;
+        max-width: 100%;
+      }
+
+      label {
+        display: inline-block;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      select {
+        border-radius: 4px;
+        border: 1px solid var(--mc-border);
+        padding: 6px 8px;
+        font-family: var(--font-main);
+        font-size: 13px;
+        background-color: #ffffff;
+      }
+
+      .button-row {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        border: none;
+        border-radius: 4px;
+        font-family: var(--font-main);
+        font-size: 13px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background-color: var(--mc-yellow);
+        color: var(--mc-black);
+        font-weight: 600;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(0.95);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        border: 1px solid var(--mc-border);
+        color: var(--mc-text-main);
+      }
+
+      .status {
+        margin-top: 12px;
+        font-size: 12px;
+        min-height: 18px;
+        color: var(--mc-text-muted);
+      }
+
+      .status--error {
+        color: #a4262c;
+      }
+
+      .status--success {
+        color: #107c10;
+      }
+
+      .progress-container {
+        margin-top: 16px;
+        display: none;
+      }
+
+      .progress-container.active {
+        display: block;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background-color: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background-color: var(--mc-yellow);
+        transition: width 0.3s ease;
+        width: 0%;
+      }
+
+      .progress-fill.indeterminate {
+        width: 30%;
+        animation: indeterminate 1.5s ease-in-out infinite;
+      }
+
+      @keyframes indeterminate {
+        0% {
+          transform: translateX(-100%);
+        }
+        50% {
+          transform: translateX(300%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .progress-text {
+        font-size: 12px;
+        color: var(--mc-text-muted);
+        text-align: center;
+      }
+
+      .side-notes-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .side-notes-body {
+        font-size: 12px;
+        color: var(--mc-text-muted);
+        line-height: 1.4;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+      }
+
+      .diagrams-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: transparent;
+        color: var(--mc-text-main);
+        border: 2px solid var(--mc-border);
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .diagrams-link:hover {
+        background-color: var(--mc-yellow);
+        border-color: var(--mc-yellow);
+        color: var(--mc-black);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <main class="main">
+        <section class="panel">
+          <div class="headline-area">
+            <div class="headline-kicker">AI Tools · Audio</div>
+            <div class="headline-main">Stem Separation for your Mixes</div>
+            <div class="headline-sub">
+              Upload an audio file and we'll separate it into stems.
+              You'll receive a ZIP file when it's ready.
+            </div>
+          </div>
+
+          <div class="form-grid">
+           <div>
+              <div class="upload-block">
+                <div class="upload-title">1. Choose an audio file</div>
+                <div class="upload-desc">
+                  MP3 or WAV are recommended. Start with shorter clips while
+                  testing.
+                </div>
+
+                <div class="input-row">
+                  <input type="file" id="fileInput" accept="audio/*" />
+                </div>
+
+                <div class="input-row">
+                  <label for="stemVariant">2. How many stems?</label><br />
+                  <select id="stemVariant">
+                    <option value="two_stems_v1">
+                      2 stems — vocals + instrumental
+                    </option>
+                    <option value="six_stems_v1">
+                      6 stems — drums, bass, guitars, etc.
+                    </option>
+                  </select>
+                </div>
+
+                <div class="button-row">
+                  <button id="separateBtn" class="btn-primary">
+                    Separate Stems
+                  </button>
+                  <button id="resetBtn" class="btn-secondary">Clear</button>
+                </div>
+
+                <div id="status" class="status">
+                  Ready. Choose a file to begin.
+                </div>
+
+                <div id="progressContainer" class="progress-container">
+                  <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                  </div>
+                  <div id="progressText" class="progress-text">Processing...</div>
+                </div>
+              </div>
+            </div>
+
+            <aside>
+              <div class="side-notes-title">What this tool does</div>
+              <div class="side-notes-body">
+                • Submits your file for stem separation.<br />
+                • Waits for the processed file.<br />
+                • Returns a ZIP download with your stems.
+              </div>
+
+              <div style="height: 16px"></div>
+
+              <div class="side-notes-title">Good to know</div>
+              <div class="side-notes-body">
+                • 6-stem mode takes longer than 2-stem.<br />
+                • Keep this tab open while processing.<br />
+                • For sensitive content, verify policies before upload.
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a href="/diagrams.html" class="diagrams-link">
+          📊 View System Diagrams
+        </a>
+      </footer>
+    </div>
+
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const stemVariant = document.getElementById("stemVariant");
+      const separateBtn = document.getElementById("separateBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const statusEl = document.getElementById("status");
+      const progressContainer = document.getElementById("progressContainer");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+
+      function setStatus(message, kind) {
+        statusEl.textContent = message;
+        statusEl.className = "status" + (kind ? " status--" + kind : "");
+      }
+
+      function showProgress(show) {
+        if (show) {
+          progressContainer.classList.add("active");
+          progressFill.classList.add("indeterminate");
+          progressFill.style.width = "30%";
+        } else {
+          progressContainer.classList.remove("active");
+          progressFill.classList.remove("indeterminate");
+          progressFill.style.width = "0%";
+        }
+      }
+
+      function updateProgress(percent, text) {
+        progressFill.classList.remove("indeterminate");
+        progressFill.style.width = percent + "%";
+        progressText.textContent = text || `${percent}% complete`;
+      }
+
+      resetBtn.addEventListener("click", () => {
+        fileInput.value = "";
+        setStatus("Ready. Choose a file to begin.", null);
+        showProgress(false);
+        separateBtn.disabled = false;
+      });
+
+      separateBtn.addEventListener("click", async () => {
+        const file = fileInput.files[0];
+        if (!file) {
+          setStatus("Please choose an audio file first.", "error");
+          return;
+        }
+
+        separateBtn.disabled = true;
+        setStatus("Uploading file and starting stem separation…", null);
+        showProgress(true);
+        progressText.textContent = "Uploading file...";
+
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("stem_variation_id", stemVariant.value);
+
+          setTimeout(() => {
+            updateProgress(30, "File uploaded. Processing stems...");
+          }, 500);
+
+          const response = await fetch("/separate", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!response.ok) {
+            const errorText = await response.text().catch(() => "");
+            const msg =
+              "Server error " +
+              response.status +
+              (errorText ? ": " + errorText : "");
+            console.error("Stem separation failed:", msg);
+            setStatus(msg, "error");
+            showProgress(false);
+            separateBtn.disabled = false;
+            return;
+          }
+
+          updateProgress(90, "Almost done...");
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "stems.zip";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.URL.revokeObjectURL(url);
+
+          updateProgress(100, "Complete!");
+          setStatus("Success! Your stems are ready!", "success");
+          
+          setTimeout(() => {
+            showProgress(false);
+            separateBtn.disabled = false;
+          }, 2000);
+        } catch (err) {
+          console.error("Network or JS error during stem separation:", err);
+          setStatus(
+            "Network error while separating stems. See console for details.",
+            "error"
+          );
+          showProgress(false);
+          separateBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
+
