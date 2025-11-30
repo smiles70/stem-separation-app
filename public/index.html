@@ -210,6 +210,26 @@
         transition: width 0.3s ease;
         width: 0%;
       }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 25px;
+  transition: width 0.3s ease;
+}
+
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.progress-fill.pulsing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
 
       .progress-fill.indeterminate {
         width: 30%;
@@ -376,11 +396,11 @@
       function showProgress(show) {
         if (show) {
           progressContainer.classList.add("active");
-          progressFill.classList.add("indeterminate");
+          progressFill.classList.add("indeterminate", "pulsing");
           progressFill.style.width = "30%";
         } else {
           progressContainer.classList.remove("active");
-          progressFill.classList.remove("indeterminate");
+          progressFill.classList.remove("indeterminate", "pulsing");
           progressFill.style.width = "0%";
         }
       }
